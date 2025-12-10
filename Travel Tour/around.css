@@ -1,0 +1,187 @@
+/* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    padding: 20px;
+}
+
+/* Container Styling */
+.container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+    transition: all 0.3s ease-in-out;
+}
+
+.container:hover {
+    transform: translateY(-5px);
+}
+
+/* Header Styling */
+h1 {
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+}
+
+/* Label Styling */
+label {
+    display: block;
+    font-size: 16px;
+    color: #444;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Dropdown (Select) Styling */
+select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+    font-size: 16px;
+    background-color: #fafafa;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+select:focus {
+    outline: none;
+    border-color: #7e57c2;
+    box-shadow: 0 0 8px rgba(126, 87, 194, 0.3);
+}
+
+/* Famous Places Div Styling */
+.places {
+    background-color: #f7f7f7;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    display: none;
+}
+
+.places h2 {
+    font-size: 20px;
+    color: #555;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.places ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.places li {
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    color: #666;
+    transition: all 0.2s ease;
+}
+
+.places li:hover {
+    background-color: #e3f2fd;
+    color: #333;
+    transform: translateY(-2px);
+}
+
+/* Button-Like Interaction with Select */
+select:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+select:disabled {
+    background-color: #f2f2f2;
+    cursor: not-allowed;
+}
+
+/* Modal for detailed place information */
+.place-info {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 600px;
+    z-index: 1000;
+    text-align: center;
+}
+
+.place-info h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.place-info p {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.place-info button {
+    background-color: #7e57c2;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.place-info button:hover {
+    background-color: #5e35b1;
+}
+
+/* Mobile-Responsive Adjustments */
+@media screen and (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    select {
+        padding: 10px;
+        font-size: 14px;
+    }
+
+    .places h2 {
+        font-size: 18px;
+    }
+
+    .places li {
+        font-size: 14px;
+    }
+}

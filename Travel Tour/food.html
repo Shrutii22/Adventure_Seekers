@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Suggestions and Search</title>
+    <link rel="stylesheet" href="food.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Find the Best Hotel for Your Trip</h1>
+
+        <!-- Dropdown for selecting a place -->
+        <label for="destination">Select a place:</label>
+        <select id="destination" onchange="suggestHotels()">
+            <option value="">-- Select --</option>
+            <option value="New York">New York</option>
+            <option value="Paris">Paris</option>
+            <option value="Tokyo">Tokyo</option>
+            <option value="Sydney">Sydney</option>
+            <option value="Dubai">Dubai</option>
+            <option value="London">London</option>
+            <option value="Rome">Rome</option>
+            <option value="Singapore">Singapore</option>
+            <option value="Bangkok">Bangkok</option>
+            <option value="Cape Town">Cape Town</option>
+        </select>
+
+        <!-- Hotel suggestions will be displayed here -->
+        <div id="hotel-suggestions" class="suggestions">
+            <h2>Suggested Hotels:</h2>
+            <ul id="hotel-list"></ul>
+        </div>
+
+        <hr>
+
+        <!-- Hotel search functionality -->
+        <div class="search-container">
+            <h2>Search for a Hotel</h2>
+            <label for="hotel-search">Enter a hotel name:</label>
+            <input type="text" id="hotel-search" oninput="searchHotel()" placeholder="Type a hotel name...">
+            <div id="search-result" class="results"></div>
+        </div>
+
+        <!-- Information about the clicked hotel -->
+        <div id="hotel-info" class="hotel-info">
+            <h2>Hotel Information</h2>
+            <div id="info-content">
+                <p>Select a hotel to see more information.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="food.js"></script>
+</body>
+</html>

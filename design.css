@@ -1,0 +1,88 @@
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+}
+
+.hero {
+    width: 100%;
+    height: 100vh;
+    background: #f0f0f0; /* Light grey background */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    width: 400px;
+    background: #fff;
+    padding: 40px;
+    text-align: center;
+    color: #333;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card h1 {
+    font-weight: 500;
+    color: #000;
+}
+
+.card img {
+    width: 120px; /* Smaller image for better layout */
+    height: 120px; /* Corresponding height */
+    border-radius: 50%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.card label {
+    display: block;
+    margin: 10px 0;
+}
+
+.file-label {
+    display: inline-block;
+    background: #007BFF; /* Match with button background */
+    color: #fff;
+    padding: 12px;
+    margin: 10px auto;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center; /* Center text */
+    font-size: 16px; /* Match button font size */
+}
+
+.card input[type="file"] {
+    display: none; /* Hide the file input */
+}
+
+/* Simplified input styles */
+.card input[type="text"],
+.card input[type="email"],
+.card input[type="password"] {
+    width: 100%; /* Full width */
+    padding: 10px;
+    border: 1px solid #ccc; /* Simple border */
+    font-size: 16px; /* Standard font size */
+    /* Removed border-radius and unnecessary formatting */
+}
+
+.card button {
+    background: #007BFF;
+    color: #fff;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    width: 100%; /* Full width button */
+    font-size: 16px; /* Standard font size */
+    /* Removed border-radius */
+}
+
+.card button:hover {
+    background: #0a64c4; /* Darker shade on hover */
+}

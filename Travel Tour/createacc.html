@@ -1,0 +1,173 @@
+
+
+<style>
+     .container {
+       max-width: 600px;
+       margin: auto;
+       padding: 20px;
+       background: #ffffff;
+       border-radius: 8px;
+       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+   }
+
+   h2 {
+       text-align: center;
+       color: #5D5C61;
+   }
+
+   .input-group {
+       margin-bottom: 15px;
+   }
+
+   .input-group label {
+       display: block;
+       margin-bottom: 5px;
+       font-weight: bold;
+       color: #5D5C61;
+   }
+
+   .input-group input[type="text"],
+   .input-group input[type="email"],
+   .input-group input[type="password"],
+   .input-group input[type="file"] {
+       width: 100%;
+       padding: 10px;
+       border: 1px solid #ccc;
+       border-radius: 4px;
+       transition: border-color 0.3s;
+   }
+
+   .input-group input[type="text"]:focus,
+   .input-group input[type="email"]:focus,
+   .input-group input[type="password"]:focus {
+       border-color: #5D5C61;
+       outline: none;
+   }
+
+   button {
+       width: 100%;
+       padding: 10px;
+       background-color: #5D5C61;
+       color: white;
+       border: none;
+       border-radius: 4px;
+       cursor: pointer;
+       font-size: 16px;
+       transition: background-color 0.3s;
+   }
+
+   button:hover {
+       background-color: #4a4a4a;
+   }
+
+   #errorMessage {
+       color: red;
+       text-align: center;
+       margin-top: 10px;
+   }
+
+   #accountDisplay {
+       margin-top: 20px;
+       padding: 20px;
+       border: 1px solid #5D5C61;
+       border-radius: 8px;
+       background: #f9f9f9;
+   }
+
+   #preview {
+       display: none;
+       max-width: 100%;
+       height: auto;
+       margin-top: 10px;
+   }
+
+   #displayProfilePicture {
+       max-width: 100%;
+       height: auto;
+   }
+</style>
+
+
+<div class="container">
+   <h2>Create Account</h2>
+   <form id="createAccountForm" onsubmit="return validateForm()" enctype="multipart/form-data">
+       <div class="input-group">
+           <label for="username">Username</label>
+           <input type="text" id="username" name="username" required>
+       </div>
+       <div class="input-group">
+           <label for="email">Email</label>
+           <input type="email" id="email" name="email" required>
+       </div>
+       <div class="input-group">
+           <label for="password">Password</label>
+           <input type="password" id="password" name="password" required>
+       </div>
+       <div class="input-group">
+           <label for="confirmPassword">Confirm Password</label>
+           <input type="password" id="confirmPassword" name="confirmPassword" required>
+       </div>
+       <div class="input-group">
+           <label for="profilePicture">Upload Profile Picture</label>
+           <input type="file" id="profilePicture" name="profilePicture" accept="image/*" required>
+       </div>
+       <div class="input-group">
+           <img id="preview" src="" alt="Image Preview">
+       </div>
+       <button type="submit">Create Account</button>
+   </form>
+   <p id="errorMessage"></p>
+</div>
+ 
+
+<div id="accountDisplay" class="container" style="display:none;">
+ <h2>Account Created</h2>
+ <p><strong>Username:</strong> <span id="displayUsername"></span></p>
+ <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+ <div class="input-group">
+     <label><strong>Profile Picture:</strong></label>
+     <img id="displayProfilePicture" src="" alt="Profile Picture" >
+ </div>
+</div>
+
+<script>
+    function validateForm() {
+        const password = document.getElementById('password').value;
+        const confirmPassword = document.getElementById('confirmPassword').value;
+
+        if (password !== confirmPassword) {
+            document.getElementById('errorMessage').innerText = 'Passwords do not match!';
+            return false;
+        }
+
+        // Display account info after successful validation
+        document.getElementById('accountDisplay').style.display = 'block';
+        document.getElementById('displayUsername').innerText = document.getElementById('username').value;
+        document.getElementById('displayEmail').innerText = document.getElementById('email').value;
+
+        // Display profile picture preview
+        const profilePicture = document.getElementById('profilePicture').files[0];
+        if (profilePicture) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('displayProfilePicture').src = e.target.result;
+            };
+            reader.readAsDataURL(profilePicture);
+        }
+
+        return false; // Prevent actual form submission for demonstration
+    }
+
+    document.getElementById('profilePicture').addEventListener('change', function () {
+        const file = this.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                document.getElementById('preview').src = e.target.result;
+                document.getElementById('preview').style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+    <div class="hero">
+        <div class="card">
+            <h1>Create profile</h1>
+                       
+            <img src="/Travel Tour/images/profile.jpeg" id="profile-pic" >
+            <label for="input-file" class="file-label">update image</label>
+            <input type="file" accept="image/jpeg,image/png,image/jpg" id="input-file"><br>
+
+            <div class="content">
+                <label for="name">name</label>
+                <input type="text" name="name" id="name" required>
+                <label for="age">Age</label>
+                <input type="text" name="age" id="age" required>
+                <label for="language">language</label>
+                <input type="text" name="language" id="language" required>
+                <label for="email">email</label>
+                <input type="email" name="email" id="email" required>
+                <label for="location">location</label>
+                <input type="text" name="location" id="location" required>
+                <label for="interest">interest</label>
+                <input type="text" name="interest" id="interest" ><br>
+
+
+
+
+
+            </div><br><br>
+            <button type="submit" id="submit-button" class="clkbtn" onclick=" window.location.href='main.html'">Create Profile</button>
+        </div>
+    </div>
+    <script>
+        let profilePic = document.getElementById("profile-pic");
+        let inputFile = document.getElementById("input-file");
+
+        inputFile.onchange = function(){
+            if (inputFile.files && inputFile.files[0]) {
+                // Create a new FileReader instance
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profilePic.src = e.target.result; // Update the source of the profile picture
+                }
+                reader.readAsDataURL(inputFile.files[0]);
+            }
+        }
+
+        document.getElementById("submit-button").addEventListener("click", function() {
+            // Collect values from the form
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const location = document.getElementById("location").value;
+            const password = document.getElementById("password").value;
+
+            // Simple validation (you can expand this)
+            if (!name || !email || !password) {
+                alert('Please fill out all required fields.');
+                return;
+            }
+
+            // Process the data as needed (e.g., send to the server)
+            alert('Profile created for: ' + name + ' | Email: ' + email + ' | Location: ' + location);
+            // Reset fields if needed
+        });
+    </script>
+    
+</body>
+</html>

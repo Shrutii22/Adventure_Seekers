@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famous Places Guide</title>
+    <link rel="stylesheet" href="around.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Famous Places Around You</h1>
+
+        <!-- Dropdown for selecting the country -->
+        <label for="country-select">Select a Country:</label>
+        <select id="country-select" onchange="updateStates()">
+            <option value="">--Choose a country--</option>
+            <option value="usa">USA</option>
+            <option value="france">France</option>
+            <option value="japan">Japan</option>
+            <option value="australia">Australia</option>
+            <option value="india">India</option>
+        </select>
+
+        <!-- Dropdown for selecting the state (depends on the selected country) -->
+        <label for="state-select">Select a State:</label>
+        <select id="state-select" onchange="displayFamousPlaces()">
+            <option value="">--Choose a state--</option>
+        </select>
+
+        <!-- Div where the famous places will be displayed -->
+        <div id="famous-places" class="places"></div>
+    </div>
+
+    <script src="around.js"></script>
+</body>
+</html>

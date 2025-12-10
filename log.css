@@ -1,0 +1,61 @@
+/* Log In Styles - scoped only to the .login section */
+.login-container {
+    width: 100%;
+    max-width: 350px;
+    margin: 50px auto;
+    background-color: #fefefe;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .login h2 {
+    text-align: center;
+    color: #555;
+    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 500;
+  }
+  
+  .login .input-group {
+    margin-bottom: 15px;
+  }
+  
+  .login .input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #444;
+    font-size: 14px;
+  }
+  
+  .login .input-group input {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+  }
+  
+  .login .login-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  
+  .login .login-btn:hover {
+    background-color: #0056b3;
+  }
+  
+  .login #loginErrorMessage {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+  

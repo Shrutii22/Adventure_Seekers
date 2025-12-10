@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification System</title>
+    <link rel="stylesheet" href="stylee.css">
+    <script src="/socket.io/socket.io.js"></script> <!-- Include Socket.io -->
+</head>
+<body>
+    <div class="container">
+        <h1>Send Notification</h1>
+        <input type="text" id="recipient" placeholder="Recipient Username" required>
+        <textarea id="message" placeholder="Enter your message here" required></textarea>
+        <button id="notifyButton">Send Notification</button>
+        <div id="status"></div>
+        <div id="notifications"></div> <!-- Display received notifications -->
+    </div>
+    <script src="scriptt.js"></script>
+    <script src="sendEmail.js"></script>
+</body>
+</html>
+
+
